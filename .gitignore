@@ -1,4 +1,4 @@
-bin/game
+bin/flecs_raylib_project
 code/obj/*.o
 code/libs/obj/*.o
 
