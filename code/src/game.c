@@ -1,6 +1,12 @@
 #include "game.h"
 
 #include <raylib.h>
+#include "flecs.h"
+
+#include "Position.h"
+#include "Velocity.h"
+
+#include "Move.h"
 
 
 Game_t *create_game(void) {
@@ -77,6 +83,12 @@ void render_game(Game_t *game) {
     return;
 }
 void setup_game(Game_t *game) {
+    ecs_world_t *world = game->world;
+
+    ECS_COMPONENT(world, Position);
+    ECS_COMPONENT(world, Velocity);
+
+    ECS_SYSTEM(world, Move, 0, Position, Velocity);
 
     return;
 }

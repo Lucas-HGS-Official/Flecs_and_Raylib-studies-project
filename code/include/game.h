@@ -1,7 +1,7 @@
 #pragma once
 
 #include <raylib.h>
-#include "flecs_no_addons.h"
+#include "flecs.h"
 
 
 static const int WINDOW_WIDTH = 800;
