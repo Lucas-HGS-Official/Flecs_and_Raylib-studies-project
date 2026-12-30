@@ -7,8 +7,6 @@ Game_t *create_game(void) {
     Game_t *game = (Game_t*)MemAlloc(sizeof(Game_t));
     *game = (Game_t) {0};
 
-    game->world = ecs_init();
-
     game->screen_size = (Vector2) { .x=WINDOW_WIDTH, .y=WINDOW_HEIGHT };
     game->title = "raylib [core] example - basic window";
 
@@ -20,33 +18,17 @@ Game_t *create_game(void) {
         game->is_running = true;
     }
 
+    game->world = ecs_init();
+
     return game;
 }
 void run_game(Game_t *game) {
-
-    // while (!WindowShouldClose()) {
-        // process_input(game);
-        // update_game(game, GetFrameTime());
-        // render_game(game);
-    // }
-    while (!WindowShouldClose())    // Detect window close button or ESC key
-        {
-            // Update
-            //----------------------------------------------------------------------------------
-            // TODO: Update your variables here
-            //----------------------------------------------------------------------------------
-
-            // Draw
-            //----------------------------------------------------------------------------------
-            BeginDrawing();
-
-                ClearBackground(RAYWHITE);
-
-                DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
-
-            EndDrawing();
-            //----------------------------------------------------------------------------------
-        }
+    setup_game(game);
+    while (game->is_running) {
+        process_input(game);
+        update_game(game, GetFrameTime());
+        render_game(game);
+    }
 
     return;
 }
@@ -57,6 +39,49 @@ void destroy_game(Game_t *game) {
         CloseWindow();
         MemFree(game);
     }
+
+    return;
+}
+
+
+void process_input(Game_t *game) {
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        game->is_running = false;
+    }
+    if (IsKeyPressed(KEY_D)) {
+        game->is_debugging = !game->is_debugging;
+    }
+    // int key_pressed = -1;
+    // while (key_pressed != 0) {
+    //     key_pressed = GetKeyPressed();
+    //     if (key_pressed == 0) { break; }
+    //     KeyPressed_Event_t key_pressed_event = { .symbol=key_pressed };
+    //     emit_event(game->world, game->event_bus, KEY_PRESSED_EVENT, &key_pressed_event);
+    // }
+
+    return;
+}
+void update_game(Game_t *game, float dt) {
+
+    return;
+}
+void render_game(Game_t *game) {
+    BeginDrawing();
+
+        ClearBackground(RAYWHITE);
+
+        DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
+
+    EndDrawing();
+
+    return;
+}
+void setup_game(Game_t *game) {
+
+    return;
+}
+
+void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
     return;
 }
