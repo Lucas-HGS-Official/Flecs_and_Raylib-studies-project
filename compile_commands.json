@@ -1,0 +1,41 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-Icode/include",
+      "-o",
+      "code/obj/flecs_no_addons.o",
+      "code/src/flecs_no_addons.c"
+    ],
+    "directory": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project",
+    "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/flecs_no_addons.c",
+    "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/flecs_no_addons.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-Icode/include",
+      "-o",
+      "code/obj/game.o",
+      "code/src/game.c"
+    ],
+    "directory": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project",
+    "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/game.c",
+    "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/game.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-Icode/include",
+      "-o",
+      "code/obj/main.o",
+      "code/src/main.c"
+    ],
+    "directory": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project",
+    "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/main.c",
+    "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/main.o"
+  }
+]
