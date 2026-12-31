@@ -5,6 +5,16 @@
 
 #include "Position.h"
 #include "Velocity.h"
+#include "animation_comp.h"
+#include "boxcollider_comp.h"
+#include "camera_comp.h"
+#include "health_comp.h"
+#include "keyboardcontrol_comp.h"
+#include "projectile_comp.h"
+#include "projectileemitter_comp.h"
+#include "rigidbody_comp.h"
+#include "sprite_comp.h"
+#include "transform_comp.h"
 
 #include "Move.h"
 
@@ -87,6 +97,16 @@ void setup_game(Game_t *game) {
 
     ECS_COMPONENT(world, Position);
     ECS_COMPONENT(world, Velocity);
+    ECS_COMPONENT(world, Animation_Comp_t);
+    ECS_COMPONENT(world, BoxCollider_Comp_t);
+    ECS_COMPONENT(world, Camera_Comp_t);
+    ECS_COMPONENT(world, Health_Comp_t);
+    ECS_COMPONENT(world, KeyboardControl_Comp_t);
+    ECS_COMPONENT(world, Projectile_Comp_t);
+    ECS_COMPONENT(world, ProjectileEmitter_comp_t);
+    ECS_COMPONENT(world, RigidBody_Comp_t);
+    ECS_COMPONENT(world, Sprite_Comp_t);
+    ECS_COMPONENT(world, Transform_Comp_t);
 
     ECS_SYSTEM(world, Move, 0, Position, Velocity);
 
