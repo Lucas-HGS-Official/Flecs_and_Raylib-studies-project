@@ -141,8 +141,8 @@ void update_game(Game_t *game, float dt) {
 //     keyboard_control_system_subscribe_to_events(game->event_bus);
 //     emitprojectile_system_subscribe_to_events(game->event_bus);
 //
-    ecs_run(world, systems->movement, 0.f, &dt);
-    ecs_run(world, systems->animation, 0.f, &dt);
+    ecs_run(world, systems->movement, dt, &dt);
+    ecs_run(world, systems->animation, dt, &dt);
     ecs_run(world, systems->camera, 0.f, NULL);
 
     CollisionSysParams collision_param = { .world=world, .event_bus=game->event_bus };

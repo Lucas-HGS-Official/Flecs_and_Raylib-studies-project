@@ -7,7 +7,8 @@
 
 
 void animation_sys_update(ecs_iter_t *it) {
-    float dt = *(float *)it->param;
+    float dt = it->delta_time;
+    // float dt = *(float *)it->param;
 
     Sprite_Comp_t *sprite = ecs_field(it, Sprite_Comp_t, 0);
     Animation_Comp_t *animation = ecs_field(it, Animation_Comp_t, 1);
