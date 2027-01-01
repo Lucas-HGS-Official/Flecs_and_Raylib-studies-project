@@ -45,10 +45,12 @@ static const int FPS = 60;
 
 
 typedef struct Game_Entts_t Game_Entts_t;
+typedef struct Systems_t Systems_t;
 
 typedef struct Game_t {
     ecs_world_t *world;
     Game_Entts_t *game_entts;
+    Systems_t *systems;
     AssetsManager_t *assets_manager;
     EventBus_t *event_bus;
     char *title;

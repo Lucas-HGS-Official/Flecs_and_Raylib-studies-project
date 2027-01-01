@@ -1,5 +1,7 @@
 #include "game.h"
 
+#include <stdbool.h>
+
 #include <raylib.h>
 #include "flecs.h"
 
@@ -20,6 +22,7 @@
 
 #include "Move.h"
 #include "animation_system.h"
+#include "camera_system.h"
 
 #include "keypressed_event.h"
 
@@ -33,6 +36,12 @@ struct Game_Entts_t {
 
     bool is_game_entts_initialized;
 };
+struct Systems_t {
+    ecs_entity_t animation;
+    ecs_entity_t camera;
+
+    bool is_systems_initilized;
+};
 
 
 Game_t *create_game(void) {
@@ -42,6 +51,10 @@ Game_t *create_game(void) {
     game->game_entts = (Game_Entts_t*)MemAlloc(sizeof(Game_Entts_t));
     *game->game_entts = (Game_Entts_t) {0};
     game->game_entts->is_game_entts_initialized = true;
+
+    game->systems = (Systems_t*)MemAlloc(sizeof(Systems_t));
+    *game->systems = (Systems_t) {0};
+    game->systems->is_systems_initilized = true;
 
     game->screen_size = (Vector2) { .x=WINDOW_WIDTH, .y=WINDOW_HEIGHT };
     game->title = "raylib [core] example - basic window";
@@ -81,6 +94,9 @@ void destroy_game(Game_t *game) {
         darray_free(game->game_entts->tile_darr);
         MemFree(game->game_entts);
     }
+    if (game->systems->is_systems_initilized) {
+        MemFree(game->systems);
+    }
 
     ecs_fini(game->world);
 
@@ -111,6 +127,21 @@ void process_input(Game_t *game) {
     return;
 }
 void update_game(Game_t *game, float dt) {
+    event_bus_reset(game->event_bus);
+    Systems_t *systems = game->systems;
+
+//     damage_system_subscribe_to_events(game->event_bus);
+//     keyboard_control_system_subscribe_to_events(game->event_bus);
+//     emitprojectile_system_subscribe_to_events(game->event_bus);
+//
+//     movement_system_update(&systems[MOVEMENT_SYS], game->world, dt);
+    ecs_run(game->world, systems->animation, 0.0, &dt);
+    ecs_run(game->world, systems->camera, 0.0, NULL);
+//     collision_system_update(&systems[COLLISION_SYS], game, game->world);
+//     damage_system_update(&systems[DAMAGE_SYS], game->world);
+//     emit_projectile_system_update(&systems[EMITPROJECTILE_SYS], game->world, dt);
+//     projectile_life_system_update(&systems[PROJECTILELIFE_SYS], game->world, dt);
+
 
     return;
 }
@@ -121,12 +152,16 @@ void render_game(Game_t *game) {
 
         DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
 
+        // render_system_update(&systems[RENDER_SYS], &game->camera, game->world, game->assets_manager);
+        // rendercollider_system_update(&systems[RENDERCOLLIDER_SYS], &game->camera, game->world, game->is_debugging);
+
     EndDrawing();
 
     return;
 }
 void setup_game(Game_t *game) {
     ecs_world_t *world = game->world;
+    Systems_t *systems=game->systems;
 
     ECS_COMPONENT(world, Position);
     ECS_COMPONENT(world, Velocity);
@@ -142,7 +177,15 @@ void setup_game(Game_t *game) {
     ECS_COMPONENT(world, Transform_Comp_t);
 
     ECS_SYSTEM(world, Move, 0, Position, Velocity);
+
     ECS_SYSTEM(world, animation_sys_update, 0, Sprite_Comp_t, Animation_Comp_t);
+    systems->animation = ecs_id(animation_sys_update);
+
+    ECS_SYSTEM(world, camera_sys_update, 0, Camera_Comp_t, Transform_Comp_t);
+    systems->camera = ecs_id(camera_sys_update);
+
+
+    game_load_lvl(game, 0);
 
     return;
 }
