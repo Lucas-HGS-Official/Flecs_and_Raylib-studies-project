@@ -31,8 +31,8 @@ void render_sys_update(ecs_iter_t *it) {
 
     for (int i = 0; i < it->count; i++) {
         Renderable_Entity new_render_entt = {
-            .transform=transform,
-            .sprite=sprite,
+            .transform=&transform[i],
+            .sprite=&sprite[i],
         };
 
         darray_push(render_entt_darr, new_render_entt);
@@ -63,7 +63,10 @@ void render_sys_update(ecs_iter_t *it) {
             DrawTexturePro(entt_texture, entt_src_rec, entt_dest_rec, sprite->origin, transform->rotation, sprite->color);
         }
     }
+
     darray_free(render_entt_darr);
+
+    return;
 }
 
 

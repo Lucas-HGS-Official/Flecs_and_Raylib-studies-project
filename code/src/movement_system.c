@@ -15,8 +15,8 @@ void movement_sys_update(ecs_iter_t *it) {
     RigidBody_Comp_t *rigidbody = ecs_field(it, RigidBody_Comp_t, 1);
 
     for (int i = 0; i < it->count; i++) {
-        transform->position.x += rigidbody->velocity.x * dt;
-        transform->position.y += rigidbody->velocity.y * dt;
+        transform[i].position.x += rigidbody[i].velocity.x * dt;
+        transform[i].position.y += rigidbody[i].velocity.y * dt;
     }
 
     return;
