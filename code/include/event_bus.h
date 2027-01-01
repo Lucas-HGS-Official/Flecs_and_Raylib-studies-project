@@ -4,16 +4,14 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-// #include "ECS.h"
+#include "flecs.h"
 
 
 #define MAX_EVENTS 32
 
 
 typedef struct EventCallack_t {
-    void (*callback)(
-        // World_t *,
-        void *);
+    void (*callback)(ecs_world_t *, void *);
 } EventCallack_t;
 
 typedef struct EventBus_t {
@@ -29,6 +27,4 @@ void destroy_eventbus(EventBus_t *event_bus);
 void event_bus_reset(EventBus_t *event_bus);
 
 void subscribe_to_event(EventBus_t *event_bus, int event_type, EventCallack_t callback);
-void emit_event(
-    // World_t *world,
-    EventBus_t *event_bus, int event_type, void *event);
+void emit_event(ecs_world_t *world, EventBus_t *event_bus, int event_type, void *event);
