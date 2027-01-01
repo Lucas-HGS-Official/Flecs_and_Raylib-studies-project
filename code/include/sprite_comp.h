@@ -14,6 +14,6 @@ typedef struct Sprite_Comp_t {
     Rectangle rec;
     Vector2 origin;
     uint32_t z_index;
-    // TEXTURES_E texture_id;
+    TEXTURES_E texture_id;
     bool is_fixed;
 } Sprite_Comp_t;
