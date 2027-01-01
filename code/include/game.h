@@ -3,12 +3,32 @@
 #include <raylib.h>
 #include "flecs.h"
 
+#include "assets_manager.h"
+#include "event_bus.h"
 
-static const int WINDOW_WIDTH = 800;
-static const int WINDOW_HEIGHT = 600;
 
-static const int FPS = 60;
+typedef enum TEXTURES_E {
+    TANK_PANTHER_RIGHT_TEXTURE,
+    TILESET_TEXTURE,
+    CHOPPER_SPRITESHEET_TEXTURE,
+    RADAR_SPRITESHEET_TEXTURE,
+    TRUCK_FORD_LEFT_TEXTURE,
+    BULLET_TEXTURE,
 
+    NUM_TEXTURES,
+} TEXTURES_E;
+
+typedef enum {
+    ARIAL_FONT,
+    CHARRIOT_FONT,
+} FONTS_E;
+
+typedef enum EVENTS_E {
+    COLLISION_EVENT,
+    KEY_PRESSED_EVENT,
+
+    NUM_EVENTS,
+} EVENTS_E;
 
 typedef enum LEVELS_E {
     FIRST_LVL,
@@ -17,11 +37,20 @@ typedef enum LEVELS_E {
 } LEVELS_E ;
 
 
+
+static const int WINDOW_WIDTH = 800;
+static const int WINDOW_HEIGHT = 600;
+
+static const int FPS = 60;
+
+
+typedef struct Game_Entts_t Game_Entts_t;
+
 typedef struct Game_t {
     ecs_world_t *world;
-    // Game_Entts_t *game_entts;
-    // AssetsManager_t *assets_manager;
-    // EventBus_t *event_bus;
+    Game_Entts_t *game_entts;
+    AssetsManager_t *assets_manager;
+    EventBus_t *event_bus;
     char *title;
     bool is_running;
     bool is_debugging;
