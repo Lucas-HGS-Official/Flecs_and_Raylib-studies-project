@@ -53,10 +53,7 @@ void collision_sys_update(ecs_iter_t *it) {
 
             is_colliding = CheckCollisionRecs(collision_box_entt, collided_box_entt);
             if (is_colliding) {
-                Collision_Event_t collision_event = {
-                    .a=id,
-                    .b=collided_entt,
-                };
+                Collision_Event_t collision_event = { .a=id, .b=collided_entt, };
 
                 emit_event(world, event_bus, COLLISION_EVENT, &collision_event);
             }
