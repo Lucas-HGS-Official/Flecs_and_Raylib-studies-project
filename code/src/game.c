@@ -24,6 +24,7 @@
 #include "animation_system.h"
 #include "camera_system.h"
 #include "render_system.h"
+#include "movement_system.h"
 
 #include "keypressed_event.h"
 
@@ -41,6 +42,7 @@ struct Systems_t {
     ecs_entity_t animation;
     ecs_entity_t camera;
     ecs_entity_t render;
+    ecs_entity_t movement;
 
     bool is_systems_initilized;
 };
@@ -137,7 +139,7 @@ void update_game(Game_t *game, float dt) {
 //     keyboard_control_system_subscribe_to_events(game->event_bus);
 //     emitprojectile_system_subscribe_to_events(game->event_bus);
 //
-//     movement_system_update(&systems[MOVEMENT_SYS], game->world, dt);
+    ecs_run(world, systems->movement, 0.f, &dt);
     ecs_run(world, systems->animation, 0.0, &dt);
     ecs_run(world, systems->camera, 0.0, NULL);
 //     collision_system_update(&systems[COLLISION_SYS], game, game->world);
@@ -196,6 +198,22 @@ void setup_game(Game_t *game) {
 
     ECS_SYSTEM(world, render_sys_update, 0, Transform_Comp_t, Sprite_Comp_t);
     systems->render = ecs_id(render_sys_update);
+
+    ECS_SYSTEM(world, movement_sys_update, 0, Transform_Comp_t, RigidBody_Comp_t);
+    systems->movement = ecs_id(movement_sys_update);
+    // TODO:
+    // systems[COLLISION_SYS] = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
+    // log_info("collision system initialized");
+    // systems[RENDERCOLLIDER_SYS] = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
+    // log_info("render collider system initialized");
+    // systems[DAMAGE_SYS] = init_system(1, BOXCOLLIDER_COMP);
+    // log_info("damage system initialized");
+    // systems[KEYBOARDCONTROL_SYS] = init_system(3, KEYBOARDCONTROL_COMP, RIGIDBODY_COMP, SPRITE_COMP);
+    // log_info("keyboard control system initialized");
+    // systems[EMITPROJECTILE_SYS] = init_system(2, PROJECTILEEMITTER_COMP, TRANSFORM_COMP);
+    // log_info("emit projectile system initilized");
+    // systems[PROJECTILELIFE_SYS] = init_system(1, PROJECTILE_COMP);
+    // log_info("projectile life system initilized");
 
 
     game_load_lvl(game, 0);
