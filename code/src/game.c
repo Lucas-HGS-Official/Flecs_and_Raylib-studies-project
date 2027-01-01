@@ -19,6 +19,7 @@
 #include "transform_comp.h"
 
 #include "Move.h"
+#include "animation_system.h"
 
 #include "keypressed_event.h"
 
@@ -54,6 +55,8 @@ Game_t *create_game(void) {
     }
 
     game->world = ecs_init();
+    game->assets_manager = init_assets_manager();
+    game->event_bus = create_eventbus();
 
     return game;
 }
@@ -139,6 +142,7 @@ void setup_game(Game_t *game) {
     ECS_COMPONENT(world, Transform_Comp_t);
 
     ECS_SYSTEM(world, Move, 0, Position, Velocity);
+    ECS_SYSTEM(world, animation_sys_update, 0, Sprite_Comp_t, Animation_Comp_t);
 
     return;
 }
