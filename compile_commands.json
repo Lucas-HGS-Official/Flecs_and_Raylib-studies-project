@@ -5,12 +5,51 @@
       "-c",
       "-Icode/include",
       "-o",
-      "code/obj/flecs_no_addons.o",
-      "code/src/flecs_no_addons.c"
+      "code/obj/assets_manager.o",
+      "code/src/assets_manager.c"
     ],
     "directory": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project",
-    "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/flecs_no_addons.c",
-    "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/flecs_no_addons.o"
+    "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/assets_manager.c",
+    "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/assets_manager.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-Icode/include",
+      "-o",
+      "code/obj/darray.o",
+      "code/src/darray.c"
+    ],
+    "directory": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project",
+    "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/darray.c",
+    "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/darray.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-Icode/include",
+      "-o",
+      "code/obj/event_bus.o",
+      "code/src/event_bus.c"
+    ],
+    "directory": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project",
+    "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/event_bus.c",
+    "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/event_bus.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-Icode/include",
+      "-o",
+      "code/obj/flecs.o",
+      "code/src/flecs.c"
+    ],
+    "directory": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project",
+    "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/flecs.c",
+    "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/flecs.o"
   },
   {
     "arguments": [
@@ -37,5 +76,18 @@
     "directory": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project",
     "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/main.c",
     "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/main.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-Icode/include",
+      "-o",
+      "code/obj/Move.o",
+      "code/src/Move.c"
+    ],
+    "directory": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project",
+    "file": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/src/Move.c",
+    "output": "/home/lhgs/dev/C/Flecs_and_Raylib-studies-project/code/obj/Move.o"
   }
 ]
