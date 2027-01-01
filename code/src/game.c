@@ -23,6 +23,7 @@
 #include "Move.h"
 #include "animation_system.h"
 #include "camera_system.h"
+#include "render_system.h"
 
 #include "keypressed_event.h"
 
@@ -39,6 +40,7 @@ struct Game_Entts_t {
 struct Systems_t {
     ecs_entity_t animation;
     ecs_entity_t camera;
+    ecs_entity_t render;
 
     bool is_systems_initilized;
 };
@@ -128,15 +130,16 @@ void process_input(Game_t *game) {
 }
 void update_game(Game_t *game, float dt) {
     event_bus_reset(game->event_bus);
-    Systems_t *systems = game->systems;
+    ecs_world_t *world = game->world;
+    Systems_t *systems=game->systems;
 
 //     damage_system_subscribe_to_events(game->event_bus);
 //     keyboard_control_system_subscribe_to_events(game->event_bus);
 //     emitprojectile_system_subscribe_to_events(game->event_bus);
 //
 //     movement_system_update(&systems[MOVEMENT_SYS], game->world, dt);
-    ecs_run(game->world, systems->animation, 0.0, &dt);
-    ecs_run(game->world, systems->camera, 0.0, NULL);
+    ecs_run(world, systems->animation, 0.0, &dt);
+    ecs_run(world, systems->camera, 0.0, NULL);
 //     collision_system_update(&systems[COLLISION_SYS], game, game->world);
 //     damage_system_update(&systems[DAMAGE_SYS], game->world);
 //     emit_projectile_system_update(&systems[EMITPROJECTILE_SYS], game->world, dt);
@@ -146,12 +149,20 @@ void update_game(Game_t *game, float dt) {
     return;
 }
 void render_game(Game_t *game) {
+    ecs_world_t *world = game->world;
+    Systems_t *systems=game->systems;
+
     BeginDrawing();
 
         ClearBackground(RAYWHITE);
 
         DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
 
+        RenderSysParams render_param = {
+            .camera=&game->camera,
+            .assets_manager=game->assets_manager,
+        };
+        ecs_run(world, systems->render, 0.f, &render_param);
         // render_system_update(&systems[RENDER_SYS], &game->camera, game->world, game->assets_manager);
         // rendercollider_system_update(&systems[RENDERCOLLIDER_SYS], &game->camera, game->world, game->is_debugging);
 
@@ -183,6 +194,9 @@ void setup_game(Game_t *game) {
 
     ECS_SYSTEM(world, camera_sys_update, 0, Camera_Comp_t, Transform_Comp_t);
     systems->camera = ecs_id(camera_sys_update);
+
+    ECS_SYSTEM(world, render_sys_update, 0, Transform_Comp_t, Sprite_Comp_t);
+    systems->render = ecs_id(render_sys_update);
 
 
     game_load_lvl(game, 0);
