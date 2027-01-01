@@ -25,6 +25,7 @@
 #include "camera_system.h"
 #include "render_system.h"
 #include "movement_system.h"
+#include "collision_system.h"
 
 #include "keypressed_event.h"
 
@@ -43,6 +44,7 @@ struct Systems_t {
     ecs_entity_t camera;
     ecs_entity_t render;
     ecs_entity_t movement;
+    ecs_entity_t collision;
 
     bool is_systems_initilized;
 };
@@ -140,9 +142,11 @@ void update_game(Game_t *game, float dt) {
 //     emitprojectile_system_subscribe_to_events(game->event_bus);
 //
     ecs_run(world, systems->movement, 0.f, &dt);
-    ecs_run(world, systems->animation, 0.0, &dt);
-    ecs_run(world, systems->camera, 0.0, NULL);
-//     collision_system_update(&systems[COLLISION_SYS], game, game->world);
+    ecs_run(world, systems->animation, 0.f, &dt);
+    ecs_run(world, systems->camera, 0.f, NULL);
+
+    CollisionSysParams collision_param = { .world=world, .event_bus=game->event_bus };
+    ecs_run(world, systems->collision, 0.f, &collision_param);
 //     damage_system_update(&systems[DAMAGE_SYS], game->world);
 //     emit_projectile_system_update(&systems[EMITPROJECTILE_SYS], game->world, dt);
 //     projectile_life_system_update(&systems[PROJECTILELIFE_SYS], game->world, dt);
@@ -201,9 +205,10 @@ void setup_game(Game_t *game) {
 
     ECS_SYSTEM(world, movement_sys_update, 0, Transform_Comp_t, RigidBody_Comp_t);
     systems->movement = ecs_id(movement_sys_update);
+
+    ECS_SYSTEM(world, collision_sys_update, 0, Transform_Comp_t, BoxCollider_Comp_t);
+    systems->collision = ecs_id(collision_sys_update);
     // TODO:
-    // systems[COLLISION_SYS] = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
-    // log_info("collision system initialized");
     // systems[RENDERCOLLIDER_SYS] = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
     // log_info("render collider system initialized");
     // systems[DAMAGE_SYS] = init_system(1, BOXCOLLIDER_COMP);
