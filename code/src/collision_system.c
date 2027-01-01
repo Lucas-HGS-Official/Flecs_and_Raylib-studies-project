@@ -23,6 +23,8 @@ void collision_sys_update(ecs_iter_t *it) {
     BoxCollider_Comp_t *boxcollider = ecs_field(it, BoxCollider_Comp_t, 1);
 
     for (int i = 0; i < it->count; i++) {
+        ecs_entity_t id = it->entities[i];
+
         Rectangle collision_box_entt = {
             .width=boxcollider[i].width,
             .height=boxcollider[i].height,
@@ -33,6 +35,11 @@ void collision_sys_update(ecs_iter_t *it) {
         bool is_colliding = false;
 
         for (int j=i+1; j < it->count; j++) {
+            ecs_entity_t collided_entt = it->entities[j];
+
+            if (id == collided_entt) {
+                continue;
+            }
 
             Transform_Comp_t *transform_collided_entt = ecs_field(it, Transform_Comp_t, 0);
             BoxCollider_Comp_t *boxcollider_collided_entt = ecs_field(it, BoxCollider_Comp_t, 1);
@@ -46,10 +53,9 @@ void collision_sys_update(ecs_iter_t *it) {
 
             is_colliding = CheckCollisionRecs(collision_box_entt, collided_box_entt);
             if (is_colliding) {
-                // TODO:
-                Collision_Event_t collision_event = { 0
-                    // .a=id,
-                    // .b=collided_entt,
+                Collision_Event_t collision_event = {
+                    .a=id,
+                    .b=collided_entt,
                 };
 
                 emit_event(world, event_bus, COLLISION_EVENT, &collision_event);
