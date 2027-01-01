@@ -163,7 +163,6 @@ void render_game(Game_t *game) {
             .assets_manager=game->assets_manager,
         };
         ecs_run(world, systems->render, 0.f, &render_param);
-        // render_system_update(&systems[RENDER_SYS], &game->camera, game->world, game->assets_manager);
         // rendercollider_system_update(&systems[RENDERCOLLIDER_SYS], &game->camera, game->world, game->is_debugging);
 
     EndDrawing();
@@ -205,6 +204,19 @@ void setup_game(Game_t *game) {
 }
 
 void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
+    AssetsManager_t *assets_manager = game->assets_manager;
+    ecs_world_t *world = game->world;
+    Game_Entts_t *entts = game->game_entts;
+
+    assets_manager_add_texture(assets_manager, "assets/images/tank-panther-right.png", TANK_PANTHER_RIGHT_TEXTURE);
+    assets_manager_add_texture(assets_manager, "assets/images/truck-ford-left.png", TRUCK_FORD_LEFT_TEXTURE);
+    assets_manager_add_texture(assets_manager, "assets/tilemaps/jungle.png", TILESET_TEXTURE);
+    assets_manager_add_texture(assets_manager, "assets/images/chopper-spritesheet.png", CHOPPER_SPRITESHEET_TEXTURE);
+    assets_manager_add_texture(assets_manager, "assets/images/radar.png", RADAR_SPRITESHEET_TEXTURE);
+    assets_manager_add_texture(assets_manager, "assets/images/bullet.png", BULLET_TEXTURE);
+
+    assets_manager_add_font(assets_manager, "assets/fonts/arial.ttf", ARIAL_FONT);
+    assets_manager_add_font(assets_manager, "assets/fonts/charriot.ttf", CHARRIOT_FONT);
 
     return;
 }
