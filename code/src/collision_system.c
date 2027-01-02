@@ -15,9 +15,9 @@
 
 
 void collision_sys_update(ecs_iter_t *it) {
-    CollisionSysParams collision_param = *(CollisionSysParams*) it->param;
-    ecs_world_t *world = collision_param.world;
-    EventBus_t *event_bus = collision_param.event_bus;
+    // CollisionSysParams collision_param = *(CollisionSysParams*) it->param;
+    ecs_world_t *world = it->world;
+    EventBus_t *event_bus = (EventBus_t*)it->param;
 
     Transform_Comp_t *transform = ecs_field(it, Transform_Comp_t, 0);
     BoxCollider_Comp_t *boxcollider = ecs_field(it, BoxCollider_Comp_t, 1);
