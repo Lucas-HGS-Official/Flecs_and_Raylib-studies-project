@@ -14,16 +14,16 @@ void animation_sys_update(ecs_iter_t *it) {
     Animation_Comp_t *animation = ecs_field(it, Animation_Comp_t, 1);
 
     for (int i = 0; i < it->count; i++) {
-        if (animation->current_frame >= animation->num_frames) {
-            animation->current_frame = 0;
+        if (animation[i].current_frame >= animation[i].num_frames) {
+            animation[i].current_frame = 0;
         }
-        if (animation->timer < 0.f) {
-            animation->timer = animation->frame_time;
-            animation->current_frame++;
+        if (animation[i].timer < 0.f) {
+            animation[i].timer = animation[i].frame_time;
+            animation[i].current_frame++;
         }
-        animation->timer -= dt;
+        animation[i].timer -= dt;
 
-        sprite->rec.x = sprite->rec.width * animation->current_frame;
+        sprite->rec.x = sprite->rec.width * animation[i].current_frame;
     }
 
     return;
